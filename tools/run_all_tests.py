@@ -75,17 +75,20 @@ def interpreter_for(test_dir: Path) -> str:
     return sys.executable
 
 
-def run_one(f: Path) -> tuple[bool, str]:
+def run_one(f: Path) -> tuple[bool, str, str]:
     interp = interpreter_for(f.parent)
     try:
         r = subprocess.run([interp, f.name], cwd=f.parent,
                            capture_output=True, text=True, timeout=PER_SUITE_TIMEOUT)
     except subprocess.TimeoutExpired:
-        return False, "TIMEOUT"
+        return False, "TIMEOUT", f"TIMEOUT (exceeded {PER_SUITE_TIMEOUT}s)"
     if r.returncode == 0:
-        return True, "ok"
-    tail = (r.stderr.strip() or r.stdout.strip()).splitlines()
-    return False, (tail[-1] if tail else f"exit {r.returncode}")
+        return True, "ok", ""
+    lines = (r.stdout + "\n" + r.stderr).strip().splitlines()
+    short = next((l for l in reversed(lines) if l.strip()), f"exit {r.returncode}")
+    # Keep the last 40 lines so a CI log names the failing test + its traceback,
+    # not just the final summary count (which is opaque on a runner).
+    return False, short, "\n".join(lines[-40:]) or f"exit {r.returncode}"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -98,18 +101,18 @@ def main(argv: list[str] | None = None) -> int:
     }
     manifest = ", ".join(f"{r}={n}" for r, n in per_root.items())
     print(f"aggregate test runner — {len(files)} suites ({manifest})\n")
-    failed: list[tuple[Path, str]] = []
+    failed: list[tuple[Path, str, str]] = []
     for f in files:
-        ok, note = run_one(f)
+        ok, note, detail = run_one(f)
         rel = f.relative_to(ROOT)
         print(f"  {'✅' if ok else '❌'} {rel}" + ("" if ok else f"  — {note}"))
         if not ok:
-            failed.append((rel, note))
+            failed.append((rel, note, detail))
     print()
     if failed:
         print(f"❌ {len(failed)}/{len(files)} suites failed:")
-        for rel, note in failed:
-            print(f"     {rel}: {note}")
+        for rel, note, detail in failed:
+            print(f"\n===== {rel} =====\n{detail}\n")
         return 1
     print(f"✅ all {len(files)} suites green")
     return 0

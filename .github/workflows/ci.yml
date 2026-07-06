@@ -1,5 +1,4 @@
-# Public CI for Editorial-Council — lint + offline unit tests, fully secretless.
-# Staged copy; real path = .github/workflows/ci.yml (see PLACEMENT_NOTES.md).
+# Public CI for Editorial-Council — offline unit tests, fully secretless.
 # Live-API tests are maintainer-local only and never run here.
 name: ci
 
@@ -22,5 +21,12 @@ jobs:
           python-version: "3.12"
       - name: Bootstrap clerk environments
         run: tools/bootstrap.sh
+      # The non-clerk suites (tools/, clerks/shared/) run under the runner's
+      # base interpreter, which — unlike a maintainer's machine — has no
+      # user-site packages. Install the libraries those shared modules import
+      # (pydantic via shared/contracts, rapidfuzz via shared/grounding) so the
+      # suites resolve their imports on a clean runner.
+      - name: Core deps for the base-interpreter suites
+        run: python3 -m pip install pydantic rapidfuzz
       - name: Offline test suite
         run: python3 tools/run_all_tests.py
