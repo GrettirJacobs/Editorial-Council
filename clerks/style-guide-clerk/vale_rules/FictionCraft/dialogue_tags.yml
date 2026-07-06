@@ -1,0 +1,35 @@
+# Stephen King: "On Writing" — use "said" almost exclusively.
+# Browne & King: Ch. 3 — fancy dialogue tags draw attention to
+# themselves and away from the dialogue.
+#
+# Flags unusual dialogue attribution verbs. These aren't always wrong
+# (especially in genre fiction), but density matters.
+extends: existence
+message: "Unusual dialogue tag '%s' — 'said' is nearly invisible to readers. Fancy tags draw attention to themselves (King, Browne & King Ch. 3)."
+level: suggestion
+scope: sentence
+tokens:
+  - exclaimed
+  - proclaimed
+  - declared
+  - announced
+  - interjected
+  - ejaculated
+  - opined
+  - averred
+  - asserted
+  - remarked
+  - retorted
+  - quipped
+  - snorted
+  - chortled
+  - guffawed
+  - snarled
+  - hissed
+  - breathed
+  - purred
+  - growled
+  - barked
+  - squealed
+  - stammered
+  - spluttered

@@ -1,0 +1,421 @@
+{
+  "characters/arcs.json": {
+    "properties": {
+      "arcs": {
+        "title": "Arcs"
+      },
+      "brief_mentions": {
+        "default": null,
+        "title": "Brief Mentions"
+      },
+      "metadata": {
+        "title": "Metadata"
+      },
+      "schema_version": {
+        "default": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      }
+    },
+    "required": [
+      "metadata",
+      "arcs"
+    ],
+    "title": "CharacterArcs",
+    "type": "object"
+  },
+  "characters/health.json": {
+    "properties": {
+      "findings": {
+        "title": "Findings"
+      },
+      "overall_health": {
+        "title": "Overall Health"
+      },
+      "scene_crowding": {
+        "default": null,
+        "title": "Scene Crowding"
+      },
+      "schema_version": {
+        "default": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      }
+    },
+    "required": [
+      "overall_health",
+      "findings"
+    ],
+    "title": "CharacterHealth",
+    "type": "object"
+  },
+  "continuity/inventory.json": {
+    "properties": {
+      "chapter_summaries": {
+        "default": null,
+        "title": "Chapter Summaries"
+      },
+      "characters": {
+        "title": "Characters"
+      },
+      "established_facts": {
+        "default": null,
+        "title": "Established Facts"
+      },
+      "last_updated": {
+        "default": null,
+        "title": "Last Updated"
+      },
+      "schema_version": {
+        "default": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "settings": {
+        "default": null,
+        "title": "Settings"
+      },
+      "timeline": {
+        "default": null,
+        "title": "Timeline"
+      }
+    },
+    "required": [
+      "characters"
+    ],
+    "title": "ContinuityInventory",
+    "type": "object"
+  },
+  "integrity/analysis.json": {
+    "description": "Plot-integrity artifact. Previously uncontracted. CV-8 reader\ncontract: seed_audit carries `orphaned_setups` (entries carry `seed_id`).",
+    "properties": {
+      "causality": {
+        "default": null,
+        "title": "Causality"
+      },
+      "manuscript_id": {
+        "default": null,
+        "title": "Manuscript Id"
+      },
+      "schema_version": {
+        "default": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "seed_audit": {
+        "title": "Seed Audit"
+      },
+      "subplot_weaving": {
+        "default": null,
+        "title": "Subplot Weaving"
+      }
+    },
+    "required": [
+      "seed_audit"
+    ],
+    "title": "IntegrityAnalysis",
+    "type": "object"
+  },
+  "outline/outline.json": {
+    "properties": {
+      "chapters": {
+        "title": "Chapters"
+      },
+      "character_arcs": {
+        "default": null,
+        "title": "Character Arcs"
+      },
+      "metadata": {
+        "title": "Metadata"
+      },
+      "plot_threads": {
+        "default": null,
+        "title": "Plot Threads"
+      },
+      "scenes": {
+        "title": "Scenes"
+      },
+      "schema_version": {
+        "default": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "seeds": {
+        "default": null,
+        "title": "Seeds"
+      },
+      "themes": {
+        "default": null,
+        "title": "Themes"
+      }
+    },
+    "required": [
+      "metadata",
+      "chapters",
+      "scenes"
+    ],
+    "title": "Outline",
+    "type": "object"
+  },
+  "pacing/pacing_analysis.json": {
+    "description": "Pipeline pacing artifact (pacing-clerk). Previously uncontracted \u2014\nthe CV-8 vestigial schema (`chapter_summaries`/`findings`) is NOT this.",
+    "properties": {
+      "anomalies": {
+        "default": null,
+        "title": "Anomalies"
+      },
+      "avg_chapter_length": {
+        "default": null,
+        "title": "Avg Chapter Length"
+      },
+      "chapter_length_variance": {
+        "default": null,
+        "title": "Chapter Length Variance"
+      },
+      "chapters": {
+        "title": "Chapters"
+      },
+      "manuscript_id": {
+        "default": null,
+        "title": "Manuscript Id"
+      },
+      "model_used": {
+        "default": null,
+        "title": "Model Used"
+      },
+      "overall_dialogue_ratio": {
+        "default": null,
+        "title": "Overall Dialogue Ratio"
+      },
+      "schema_version": {
+        "default": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "total_chapters": {
+        "default": null,
+        "title": "Total Chapters"
+      },
+      "total_words": {
+        "default": null,
+        "title": "Total Words"
+      }
+    },
+    "required": [
+      "chapters"
+    ],
+    "title": "PacingAnalysis",
+    "type": "object"
+  },
+  "plot/detection.json": {
+    "properties": {
+      "archetypes": {
+        "default": null,
+        "title": "Archetypes"
+      },
+      "devices_detected": {
+        "default": null,
+        "title": "Devices Detected"
+      },
+      "emotional_arc": {
+        "default": null,
+        "title": "Emotional Arc"
+      },
+      "graph_store": {
+        "default": null,
+        "title": "Graph Store"
+      },
+      "note": {
+        "default": null,
+        "title": "Note"
+      },
+      "primary_framework": {
+        "default": null,
+        "title": "Primary Framework"
+      },
+      "schema_version": {
+        "default": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "secondary_frameworks": {
+        "default": null,
+        "title": "Secondary Frameworks"
+      },
+      "structural_divergences": {
+        "default": null,
+        "title": "Structural Divergences"
+      },
+      "summary": {
+        "default": null,
+        "title": "Summary"
+      }
+    },
+    "title": "PlotDetection",
+    "type": "object"
+  },
+  "style/style_guide.json": {
+    "properties": {
+      "chapters_analyzed": {
+        "default": null,
+        "title": "Chapters Analyzed"
+      },
+      "craft_concerns": {
+        "default": null,
+        "title": "Craft Concerns"
+      },
+      "craft_patterns": {
+        "default": null,
+        "title": "Craft Patterns"
+      },
+      "deliberate_choices": {
+        "default": null,
+        "title": "Deliberate Choices"
+      },
+      "generated": {
+        "default": null,
+        "title": "Generated"
+      },
+      "manuscript_id": {
+        "default": null,
+        "title": "Manuscript Id"
+      },
+      "manuscript_voice": {
+        "title": "Manuscript Voice"
+      },
+      "schema_version": {
+        "default": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "settled_decisions": {
+        "title": "Settled Decisions"
+      },
+      "trade_offs": {
+        "default": null,
+        "title": "Trade Offs"
+      },
+      "vale_summary": {
+        "default": null,
+        "title": "Vale Summary"
+      }
+    },
+    "required": [
+      "manuscript_voice",
+      "settled_decisions"
+    ],
+    "title": "StyleGuide",
+    "type": "object"
+  },
+  "themes/subtext.json": {
+    "properties": {
+      "findings": {
+        "title": "Findings"
+      },
+      "metadata": {
+        "default": null,
+        "title": "Metadata"
+      },
+      "schema_version": {
+        "default": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "summary": {
+        "title": "Summary"
+      }
+    },
+    "required": [
+      "summary",
+      "findings"
+    ],
+    "title": "Subtext",
+    "type": "object"
+  },
+  "themes/themes.json": {
+    "properties": {
+      "character_theme_map": {
+        "default": null,
+        "title": "Character Theme Map"
+      },
+      "controlling_idea_candidates": {
+        "default": null,
+        "title": "Controlling Idea Candidates"
+      },
+      "directness_assessment": {
+        "default": null,
+        "title": "Directness Assessment"
+      },
+      "genre_thematic_alignment": {
+        "default": null,
+        "title": "Genre Thematic Alignment"
+      },
+      "metadata": {
+        "title": "Metadata"
+      },
+      "schema_version": {
+        "default": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "tension_pairs": {
+        "default": null,
+        "title": "Tension Pairs"
+      },
+      "thematic_threads": {
+        "title": "Thematic Threads"
+      }
+    },
+    "required": [
+      "metadata",
+      "thematic_threads"
+    ],
+    "title": "Themes",
+    "type": "object"
+  },
+  "voice/voice_profile.json": {
+    "properties": {
+      "assessment_distribution": {
+        "default": null,
+        "title": "Assessment Distribution"
+      },
+      "chapters_analyzed": {
+        "title": "Chapters Analyzed"
+      },
+      "dspy_status": {
+        "default": null,
+        "title": "Dspy Status"
+      },
+      "generated": {
+        "default": null,
+        "title": "Generated"
+      },
+      "manuscript_id": {
+        "default": null,
+        "title": "Manuscript Id"
+      },
+      "rolling_delta_summary": {
+        "default": null,
+        "title": "Rolling Delta Summary"
+      },
+      "schema_version": {
+        "default": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "version": {
+        "default": null,
+        "title": "Version"
+      },
+      "voice_observations": {
+        "title": "Voice Observations"
+      }
+    },
+    "required": [
+      "voice_observations",
+      "chapters_analyzed"
+    ],
+    "title": "VoiceProfile",
+    "type": "object"
+  }
+}

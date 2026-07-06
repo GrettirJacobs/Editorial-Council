@@ -1,0 +1,12 @@
+# Elmore Leonard: "Ten Rules of Writing" #4
+# "Never use the word 'suddenly.' If the thing is sudden, show it
+# happening — the word itself robs it of surprise."
+# Also: "then" as a crutch for sequencing, and "just" as a hedge.
+extends: existence
+message: "'%s' — if it's sudden, show it happening; the word robs it of surprise (Elmore Leonard). Consider cutting."
+level: suggestion
+scope: sentence
+tokens:
+  - suddenly
+  - all of a sudden
+  - without warning

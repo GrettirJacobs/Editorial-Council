@@ -1,0 +1,17 @@
+# Browne & King: Ch. 3
+# Explaining in narration what the dialogue already shows is
+# "the most common form of telling in fiction." The dialogue
+# should do the work; the narration shouldn't repeat it.
+extends: existence
+message: "Redundant emotion after dialogue '%s' — if the dialogue shows the feeling, the narration doesn't need to explain it (Browne & King Ch. 3)."
+level: suggestion
+scope: sentence
+tokens:
+  - he said, feeling
+  - she said, feeling
+  - he said with a
+  - she said with a
+  - he said, his voice
+  - she said, her voice
+  - he said, trying to
+  - she said, trying to

@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""``council`` — top-level entry point for the OSR council.
+
+Thin dispatcher; the real work lives in modules under ``tools/``. Subcommands:
+
+  council doctor   fresh-machine preflight (tools/doctor.py)
+  council ci       the EC-internal exit-ladder fitness function — preflight +
+                   full test suite + stranger smoke, green/red (tools/ec_internal.py)
+
+The editorial pipeline itself is still invoked directly via
+``clerks/pipeline-orchestrator/pipeline.py run <id>`` (it runs in its own venv);
+this wrapper is intentionally minimal and grows as more surfaces want a stable
+front door.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+TOOLS = Path(__file__).resolve().parent / "tools"
+sys.path.insert(0, str(TOOLS))
+
+USAGE = "usage: council {doctor|ci} [args...]"
+
+
+def main(argv: list[str]) -> int:
+    if not argv or argv[0] in ("-h", "--help"):
+        print(USAGE)
+        return 0 if argv else 2
+    cmd, rest = argv[0], argv[1:]
+    if cmd == "doctor":
+        import doctor
+        return doctor.main(rest)
+    if cmd == "ci":
+        import ec_internal
+        return ec_internal.main(rest)
+    print(f"unknown command: {cmd}\n{USAGE}", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

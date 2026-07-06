@@ -1,0 +1,33 @@
+# Council — project metadata + release-readiness manifest (E / CV-5/6/7).
+#
+# NOTE: this is NOT a pip-installable distribution. The Council runs each
+# editorial clerk as a subprocess in its own virtualenv (deliberate isolation —
+# the clerks have conflicting heavyweight deps). The install path is therefore
+# `tools/bootstrap.sh`, which recreates each clerk venv from its pinned
+# `clerks/<name>/requirements.txt`. This file exists for project metadata, the
+# orchestrator's own runtime dependency, and tool configuration — there is
+# intentionally no [build-system] (do not `pip install .`).
+
+[project]
+name = "council"
+version = "0.1.0"
+description = "Editorial Council — multi-agent manuscript editing pipeline (drop a manuscript, get a consolidated editorial brief)."
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+# The orchestrator (clerks/pipeline-orchestrator/pipeline.py) and the shared
+# layer run on system python3 + this one dependency; each clerk's third-party
+# deps live in its own requirements.txt and are installed into its venv.
+dependencies = [
+    "pydantic>=2.13,<3",
+]
+
+[tool.council]
+# The release spine. Install all of it with: tools/bootstrap.sh
+entrypoint = "clerks/pipeline-orchestrator/pipeline.py"
+path_layer = "clerks/shared/paths.py"   # COUNCIL_ROOT-rooted, env-overridable
+spine_clerks = [
+    "annotation-clerk", "briefing-clerk", "character-clerk", "continuity-clerk",
+    "manuscript-io-clerk", "outline-clerk", "pacing-clerk", "plot-clerk",
+    "style-guide-clerk", "theme-clerk", "voice-clerk", "worldbuilding-clerk",
+]

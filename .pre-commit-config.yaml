@@ -1,0 +1,28 @@
+# T-3.1.7 — pre-commit credential guard.
+# See the project docs: Project_Management_Manual.md (P-NNN) for the operating protocol.
+#
+# Install once per clone:    pre-commit install
+# Run on staged files:       (automatic on `git commit`)
+# Run on full repo:          pre-commit run --all-files
+
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+        # Default behavior: scan staged content only (`gitleaks protect --staged`).
+        # Allowlist + custom rule scoping live in .gitleaks.toml.
+
+  # Phase-3 data-segregation leak linter (tools/leak_linter.py). Distinct from
+  # gitleaks (secrets, history-aware): this gates the WORKING-TREE shippable set
+  # for verbatim PRIVATE prose / private path strings / a non-empty MANUSCRIPT_ROOT
+  # value. Scans only shippable staged files, so it never fires on the corpus
+  # engine or family-file edits. Pure stdlib; no network.
+  - repo: local
+    hooks:
+      - id: leak-linter
+        name: leak linter (no private content in shippable tracked files)
+        entry: python3 tools/leak_linter.py --staged
+        language: system
+        pass_filenames: false
+        always_run: true

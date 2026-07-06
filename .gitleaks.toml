@@ -1,0 +1,29 @@
+# Editorial Council — gitleaks config.
+# Inherits gitleaks' default ruleset and adds two wire-format rules the
+# defaults miss (Discord bot tokens, OpenRouter API keys), so a re-committed
+# secret is caught even where the built-in rules do not fire. No secret value
+# lives in this file — format rules only.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Editorial Council — deliberately-fake test fixtures"
+regexes = [
+  # Test-fixture placeholders (deliberately fake; never a real credential).
+  '''fixture-secret-do-not-use''',
+  '''REDACTED-ROTATED''',
+]
+
+# Discord bot token (base64-snowflake.middle.hmac) — the default ruleset has
+# discord-api-token / client-id / client-secret but not the bot-token format.
+[[rules]]
+id = "discord-bot-token"
+description = "Discord bot token (3-part format, base64 snowflake prefix)"
+regex = '''\b((?:MTA|MTE|MTI|MTM|MTQ|MTU|MTY|MTc|MTg|MTk|MjA|MjE|MjI|MjM)[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{6,}\.[A-Za-z0-9_-]{20,})\b'''
+
+# OpenRouter API key — the default ruleset does not reliably flag this format.
+[[rules]]
+id = "openrouter-api-key"
+description = "OpenRouter API key (sk-or-v1- prefix)"
+regex = '''\b(sk-or-v1-[A-Za-z0-9]{48,})\b'''

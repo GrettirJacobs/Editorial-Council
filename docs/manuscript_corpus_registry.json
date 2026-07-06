@@ -1,0 +1,143 @@
+{
+  "_meta": {
+    "schema_version": "1.0",
+    "purpose": "Public-domain reference works this tool recognizes: the bundled sample manuscripts plus well-known public-domain novels. Bibliographic metadata only (title / author / Gutenberg source / era / rights). A work's presence here lets the pipeline tag its provenance tier and era; a work NOT listed runs local-only and is treated as rights-restricted (fail-closed, the safe default). Add your own works here to have them recognized as public domain."
+  },
+  "manuscripts": [
+    {
+      "slug": "dorian_gray",
+      "title": "The Picture of Dorian Gray",
+      "author": "Oscar Wilde",
+      "source_url": "https://www.gutenberg.org/ebooks/174",
+      "era_century": "19",
+      "genre": "gothic",
+      "rights": "public_domain"
+    },
+    {
+      "slug": "call_of_the_wild",
+      "title": "The Call of the Wild",
+      "author": "Jack London",
+      "source_url": "https://www.gutenberg.org/ebooks/215",
+      "era_century": "20",
+      "genre": "adventure",
+      "rights": "public_domain"
+    },
+    {
+      "slug": "silas_marner",
+      "title": "Silas Marner",
+      "author": "George Eliot",
+      "source_url": "https://www.gutenberg.org/ebooks/550",
+      "era_century": "19",
+      "genre": "realist",
+      "rights": "public_domain"
+    },
+    {
+      "slug": "tom_sawyer",
+      "title": "The Adventures of Tom Sawyer",
+      "author": "Mark Twain",
+      "source_url": "https://www.gutenberg.org/ebooks/74",
+      "era_century": "19",
+      "genre": "bildungsroman",
+      "rights": "public_domain"
+    },
+    {
+      "slug": "peter_pan",
+      "title": "Peter Pan",
+      "author": "J. M. Barrie",
+      "source_url": "https://www.gutenberg.org/ebooks/16",
+      "era_century": "20",
+      "genre": "fantasy",
+      "rights": "public_domain"
+    },
+    {
+      "slug": "jane_eyre",
+      "title": "Jane Eyre",
+      "author": "Charlotte Bronte",
+      "source_url": "https://www.gutenberg.org/ebooks/1260",
+      "era_century": "19",
+      "genre": "gothic",
+      "rights": "public_domain"
+    },
+    {
+      "slug": "middlemarch",
+      "title": "Middlemarch",
+      "author": "George Eliot",
+      "source_url": "https://www.gutenberg.org/ebooks/145",
+      "era_century": "19",
+      "genre": "realist",
+      "rights": "public_domain"
+    },
+    {
+      "slug": "scarlet_letter",
+      "title": "The Scarlet Letter",
+      "author": "Nathaniel Hawthorne",
+      "source_url": "https://www.gutenberg.org/ebooks/25344",
+      "era_century": "19",
+      "genre": "romance",
+      "rights": "public_domain"
+    },
+    {
+      "slug": "war_peace",
+      "title": "War and Peace",
+      "author": "Leo Tolstoy",
+      "source_url": "https://www.gutenberg.org/ebooks/2600",
+      "era_century": "19",
+      "genre": "historical",
+      "rights": "public_domain"
+    },
+    {
+      "slug": "OC_novel_melville_moby_dick_or_the_whale",
+      "title": "Moby-Dick; or, The Whale",
+      "author": "Herman Melville",
+      "source_url": "https://www.gutenberg.org/ebooks/2701",
+      "era_century": "19",
+      "genre": "adventure",
+      "rights": "public_domain"
+    },
+    {
+      "slug": "OC_novel_cather_my_antonia",
+      "title": "My Antonia",
+      "author": "Willa Cather",
+      "source_url": "https://www.gutenberg.org/ebooks/242",
+      "era_century": "20",
+      "genre": "realist",
+      "rights": "public_domain"
+    },
+    {
+      "slug": "OC_novel_hugo_les_miserables",
+      "title": "Les Miserables",
+      "author": "Victor Hugo",
+      "source_url": "https://www.gutenberg.org/ebooks/135",
+      "era_century": "19",
+      "genre": "historical",
+      "rights": "public_domain"
+    },
+    {
+      "slug": "OC_novel_doyle_a_study_in_scarlet",
+      "title": "A Study in Scarlet",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/ebooks/244",
+      "era_century": "19",
+      "genre": "detective",
+      "rights": "public_domain"
+    },
+    {
+      "slug": "study_scarlet",
+      "title": "A Study in Scarlet",
+      "author": "Arthur Conan Doyle",
+      "source_url": "https://www.gutenberg.org/ebooks/244",
+      "era_century": "19",
+      "genre": "detective",
+      "rights": "public_domain"
+    },
+    {
+      "slug": "sea_wolf",
+      "title": "The Sea-Wolf",
+      "author": "Jack London",
+      "source_url": "https://www.gutenberg.org/ebooks/1074",
+      "era_century": "20",
+      "genre": "adventure",
+      "rights": "public_domain"
+    }
+  ]
+}

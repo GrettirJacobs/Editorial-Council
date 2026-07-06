@@ -1,0 +1,7 @@
+# pipeline-orchestrator dependencies (E / CV-5 / EG-3).
+# The orchestrator is stdlib-only except for shared/contracts.py (Pydantic) — it
+# imports the shared layer, so it carries the shared manifest. Without this, a
+# fresh clone's `pipeline.py` raises ModuleNotFoundError: pydantic (the gap the
+# EG-3 stranger smoke caught — the dep was only ever present in this machine's
+# hand-installed user site).
+-r ../shared/requirements.txt

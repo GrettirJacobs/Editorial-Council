@@ -1,0 +1,45 @@
+# Browne & King: Ch. 1 — "Show, Don't Tell"
+# Gardner: telling breaks the fictional dream.
+#
+# These phrases often signal telling rather than showing.
+# Not always wrong — summary has its place — but density matters.
+extends: existence
+message: "Possible tell-not-show marker '%s' — could this be rendered as action, dialogue, or sensory detail instead? (Browne & King Ch. 1, Gardner)"
+level: suggestion
+scope: sentence
+tokens:
+  - was angry
+  - was sad
+  - was happy
+  - was scared
+  - was afraid
+  - was nervous
+  - was excited
+  - was confused
+  - was surprised
+  - was disappointed
+  - was frustrated
+  - was relieved
+  - was worried
+  - was anxious
+  - was furious
+  - was terrified
+  - was heartbroken
+  - was overjoyed
+  - felt angry
+  - felt sad
+  - felt happy
+  - felt scared
+  - felt afraid
+  - felt nervous
+  - felt excited
+  - felt confused
+  - felt relieved
+  - felt worried
+  - with anger
+  - with sadness
+  - with joy
+  - with fear
+  - with excitement
+  - with relief
+  - with frustration

@@ -1,0 +1,48 @@
+# Browne & King: "Self-Editing for Fiction Writers" Ch. 1
+# Gardner: filtering creates psychic distance; removes reader from the dream.
+#
+# Filtering verbs insert the author between the reader and the experience.
+# "He saw the dog run" → "The dog ran"
+# "She felt the cold wind" → "The cold wind bit her skin"
+extends: existence
+message: "Filtering verb '%s' — consider removing to bring the reader closer to the experience (Browne & King Ch. 1, Gardner psychic distance)."
+level: suggestion
+scope: sentence
+tokens:
+  - he saw
+  - she saw
+  - he could see
+  - she could see
+  - he noticed
+  - she noticed
+  - he observed
+  - she observed
+  - he watched
+  - she watched
+  - he heard
+  - she heard
+  - he could hear
+  - she could hear
+  - he felt
+  - she felt
+  - he could feel
+  - she could feel
+  - he realized
+  - she realized
+  - he knew
+  - she knew
+  - he thought
+  - she thought
+  - he wondered
+  - she wondered
+  - he remembered
+  - she remembered
+  - he seemed to
+  - she seemed to
+  - it seemed
+  - he decided
+  - she decided
+  - he understood
+  - she understood
+  - he sensed
+  - she sensed

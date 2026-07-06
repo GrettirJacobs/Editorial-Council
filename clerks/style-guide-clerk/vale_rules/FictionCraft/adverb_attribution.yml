@@ -1,0 +1,40 @@
+# Stephen King: "On Writing" — "The road to hell is paved with adverbs."
+# Browne & King: Ch. 3 — adverbs in dialogue attribution are almost always
+# a sign that the dialogue itself isn't doing its job.
+#
+# Flags -ly adverbs immediately following "said" or other dialogue tags.
+extends: existence
+message: "Adverb in dialogue attribution '%s' — King: 'the road to hell is paved with adverbs.' Let the dialogue carry the emotion (Browne & King Ch. 3)."
+level: suggestion
+scope: sentence
+tokens:
+  - said softly
+  - said quietly
+  - said loudly
+  - said angrily
+  - said sadly
+  - said happily
+  - said sarcastically
+  - said nervously
+  - said quickly
+  - said slowly
+  - said firmly
+  - said gently
+  - said sharply
+  - said coldly
+  - said warmly
+  - said flatly
+  - said wearily
+  - said bitterly
+  - said eagerly
+  - said anxiously
+  - whispered softly
+  - shouted loudly
+  - yelled angrily
+  - muttered darkly
+  - replied curtly
+  - answered quickly
+  - responded coldly
+  - asked nervously
+  - exclaimed loudly
+  - murmured quietly

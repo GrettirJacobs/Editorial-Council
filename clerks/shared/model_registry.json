@@ -1,0 +1,141 @@
+{
+  "_README": "Policy-tagged model registry — the intended single source of truth for novel-craft LLM backends (design-docs/Rights_Aware_LLM_Router_Design_2026_06_26.md). INERT as of INC-2: this file is loaded+validated+tested but NOT yet read by the dispatch path (llm_backends.py still uses MODEL_BACKENDS). INC-3 wires the in-process rights gate that reads `data_policy`; INC-4 wires lane_governor + absorbs the free lanes (groq/mistral/cerebras) and rpm/rpd. data_policy enum = loopback | zdr-no-train | no-train-logs | trains-or-unknown. family_eligible (may receive family/the restricted tier content per the project guidelines) is DERIVED, true ONLY for {loopback, zdr-no-train} (no-log AND no-train). Every CLOUD backend below is family-INELIGIBLE = PD-only, which exactly preserves today's behavior (restricted works force --local-only -> only the loopback backends run). UNKNOWN/missing data_policy is fail-closed (load-time raise / family-ineligible), never assumed safe. Rate limits (rpm/rpd) are intentionally NOT duplicated here — lane_governor.LANES owns them (absorbed at INC-4).",
+  "backends": {
+    "qwen": {
+      "type": "ollama",
+      "base_url": "http://127.0.0.1:11435",
+      "model_id": null,
+      "is_loopback": true,
+      "data_policy": "loopback",
+      "price_in": 0.0, "price_out": 0.0,
+      "max_tokens": 8192,
+      "fallback": null,
+      "free_tier": false,
+      "note": "Local Ollama on the local GPU host (:11435). Loopback -> family-eligible. The §13-safe default for restricted/family/the restricted tier content."
+    },
+    "gemma": {
+      "type": "openai",
+      "base_url": "http://127.0.0.1:11435/v1",
+      "model_id": "gemma-4-26B-A4B-it-Q4_K_M",
+      "is_loopback": true,
+      "data_policy": "loopback",
+      "price_in": 0.0, "price_out": 0.0,
+      "max_tokens": 8192,
+      "fallback": null,
+      "free_tier": false,
+      "note": "Local llama-server on the local GPU host (:11435). Loopback -> family-eligible."
+    },
+    "deepseek": {
+      "type": "openai",
+      "base_url": "https://api.deepseek.com",
+      "model_id": "deepseek-v4-flash",
+      "thinking_mode": "disabled",
+      "is_loopback": false,
+      "data_policy": "trains-or-unknown",
+      "price_in": 0.27, "price_out": 1.10,
+      "max_tokens": 8192,
+      "fallback": null,
+      "free_tier": false,
+      "note": "Direct DeepSeek API (CN jurisdiction; no ZDR/no-train guarantee). Conservative -> PD-only. ToS-compliant for PD agent use (the project guidelines matrix), but never family/the restricted tier. Outage fallback target for deepseek-or."
+    },
+    "deepseek-r1": {
+      "type": "openai",
+      "base_url": "https://api.deepseek.com",
+      "model_id": "deepseek-v4-flash",
+      "thinking_mode": "enabled",
+      "is_loopback": false,
+      "data_policy": "trains-or-unknown",
+      "price_in": 0.27, "price_out": 1.10,
+      "max_tokens": 8192,
+      "fallback": null,
+      "free_tier": false,
+      "note": "Same as deepseek, thinking-mode ON. PD-only."
+    },
+    "deepseek-or": {
+      "type": "openai",
+      "base_url": "https://openrouter.ai/api/v1",
+      "model_id": "deepseek/deepseek-v4-flash",
+      "thinking_mode": "disabled",
+      "is_loopback": false,
+      "data_policy": "trains-or-unknown",
+      "price_in": 0.09, "price_out": 0.18,
+      "max_tokens": 8192,
+      "fallback": "deepseek",
+      "free_tier": false,
+      "note": "DeepSeek V4 Flash via OpenRouter (paid, ~28% cheaper than direct). OpenRouter data_collection defaults to 'allow' -> trains-or-unknown until INC-4 pins provider.data_collection='deny'. PD-only. Preserves the proven deepseek-or->deepseek failover (CLOUD_FALLBACK)."
+    },
+    "minimax": {
+      "type": "openai",
+      "base_url": "https://api.minimax.io/v1",
+      "model_id": "MiniMax-M2.7",
+      "is_loopback": false,
+      "data_policy": "trains-or-unknown",
+      "price_in": 0.30, "price_out": 1.20,
+      "max_tokens": 16000,
+      "fallback": null,
+      "free_tier": false,
+      "note": "MiniMax (non-ZDR cloud, prepaid). PD-only. Current prepaid paid-tier preference (memory paid-runs-prefer-minimax)."
+    },
+    "nemotron": {
+      "type": "openai",
+      "base_url": "https://openrouter.ai/api/v1",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "is_loopback": false,
+      "data_policy": "trains-or-unknown",
+      "price_in": 0.0, "price_out": 0.0,
+      "max_tokens": 16000,
+      "fallback": null,
+      "free_tier": true,
+      "note": "OpenRouter :free (NVIDIA NIM trial ToS §3.3(iv) trains on input; 30-day retention; verified 2026-06-26). PD-ONLY, hard. free_tier=true -> must route via lane_governor.pick_and_reserve at INC-4 (20rpm/1000rpd, rate-limited; not for bulk per-chapter)."
+    },
+    "glm": {
+      "type": "openai",
+      "base_url": "https://openrouter.ai/api/v1",
+      "model_id": "z-ai/glm-5.2",
+      "is_loopback": false,
+      "data_policy": "trains-or-unknown",
+      "price_in": 0.95, "price_out": 3.00,
+      "max_tokens": 8192,
+      "fallback": null,
+      "free_tier": false,
+      "note": "z-ai/glm-5.2 via OpenRouter (paid). OpenRouter default-allow -> PD-only until data_collection=deny pinned (INC-4)."
+    },
+    "fugu": {
+      "type": "openai",
+      "base_url": "https://openrouter.ai/api/v1",
+      "model_id": "sakana/fugu-ultra",
+      "is_loopback": false,
+      "data_policy": "trains-or-unknown",
+      "price_in": 5.00, "price_out": 30.00,
+      "max_tokens": 8192,
+      "fallback": null,
+      "free_tier": false,
+      "note": "sakana/fugu-ultra via OpenRouter (paid). PD-only until data_collection=deny pinned (INC-4)."
+    },
+    "together": {
+      "type": "openai",
+      "base_url": "https://api.together.ai/v1",
+      "model_id": "zai-org/GLM-5.2",
+      "is_loopback": false,
+      "data_policy": "trains-or-unknown",
+      "price_in": 1.40, "price_out": 4.40,
+      "max_tokens": 16000,
+      "fallback": null,
+      "free_tier": false,
+      "note": "Together AI serverless GLM-5.2 (; paid, draws the user's prepaid $100). Added to MODEL_BACKENDS post-INC-2 — MUST be registered or the INC-3b rights gate fail-closed-raises on every Together call. Non-ZDR cloud -> trains-or-unknown -> PD-only (never family/the restricted tier), exactly preserving today's local=False egress behavior."
+    },
+    "openai": {
+      "type": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "embedding_model": "text-embedding-3-small",
+      "model_id": null,
+      "is_loopback": false,
+      "data_policy": "no-train-logs",
+      "price_in": 0.02, "price_out": 0.0,
+      "max_tokens": null,
+      "fallback": null,
+      "free_tier": false,
+      "note": "Embeddings-only (world-inventor reference graph). OpenAI API does not train on API inputs by default but retains/logs (30d) -> no-train-logs -> family-INELIGIBLE. NOTE the design's blocker B3: the embeddings path currently BYPASSES the egress guard entirely; INC-3 must route embeddings through the gate."
+    }
+  }
+}

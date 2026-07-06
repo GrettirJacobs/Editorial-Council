@@ -1,0 +1,2 @@
+# character-clerk dependencies (E / CV-5) — stdlib + shared only.
+-r ../shared/requirements.txt

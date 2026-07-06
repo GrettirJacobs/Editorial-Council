@@ -1,0 +1,142 @@
+{
+  "identity": {
+    "name": "Identity and self-knowledge",
+    "definition": "Who am I? What defines me? The search for authentic self amid external pressures.",
+    "common_motifs": ["mirrors", "masks", "naming/renaming", "disguise", "reflection"],
+    "detection_signals": ["character questions own nature", "identity concealed or revealed", "transformation of self-concept"],
+    "lto_path": "the human condition > personal > identity"
+  },
+  "belonging": {
+    "name": "Belonging and community",
+    "definition": "The tension between being accepted by a group and maintaining individual identity.",
+    "common_motifs": ["threshold crossings", "shared meals", "doors/gates", "uniforms", "language shifts"],
+    "detection_signals": ["inclusion/exclusion scenes", "character seeks acceptance", "group rituals"],
+    "lto_path": "the human condition > social > belonging"
+  },
+  "love": {
+    "name": "Love and connection",
+    "definition": "The transformative and destructive power of love in all forms — romantic, familial, fraternal, divine.",
+    "common_motifs": ["light/darkness", "seasons", "flowers", "binding/unbinding", "warmth/cold"],
+    "detection_signals": ["sacrifice for another", "vulnerability expressed", "connection tested"],
+    "lto_path": "the human condition > personal > love"
+  },
+  "power_corruption": {
+    "name": "Power and corruption",
+    "definition": "What happens to those who gain, wield, or resist power. Does power corrupt, or does it reveal?",
+    "common_motifs": ["thrones/seats", "crowns", "rings", "elevation/descent", "shadows"],
+    "detection_signals": ["character gains authority", "moral compromise for power", "power dynamics shift"],
+    "lto_path": "the human condition > social > power"
+  },
+  "justice": {
+    "name": "Justice and injustice",
+    "definition": "The gap between what is fair and what is real. Law, revenge, fairness, corruption.",
+    "common_motifs": ["scales/balance", "blindfolds", "courts", "punishment", "debt"],
+    "detection_signals": ["crime and consequence", "legal proceedings", "moral judgment scenes"],
+    "lto_path": "the human condition > social > justice"
+  },
+  "death_mortality": {
+    "name": "Death and mortality",
+    "definition": "Fear of death, grief, legacy, the meaning of a finite life.",
+    "common_motifs": ["seasons", "clocks", "decay", "graves", "inheritance"],
+    "detection_signals": ["character confronts death", "legacy discussions", "grief scenes"],
+    "lto_path": "the human condition > existential > mortality"
+  },
+  "freedom": {
+    "name": "Freedom and constraint",
+    "definition": "Political, psychological, and social freedom. What it costs and what it's worth.",
+    "common_motifs": ["cages/prisons", "wings/flight", "chains", "open spaces", "walls"],
+    "detection_signals": ["escape attempts", "rules challenged", "confinement scenes"],
+    "lto_path": "the human condition > social > freedom"
+  },
+  "good_vs_evil": {
+    "name": "Good versus evil",
+    "definition": "Moral struggle, temptation, the nature of evil, the cost of goodness.",
+    "common_motifs": ["light/darkness", "white/black", "fire", "corruption imagery", "purification"],
+    "detection_signals": ["moral choice under pressure", "temptation scenes", "hero vs. villain confrontation"],
+    "lto_path": "the human condition > moral > good and evil"
+  },
+  "innocence_experience": {
+    "name": "Innocence and experience",
+    "definition": "Coming of age, loss of innocence, disillusionment, the price of knowledge.",
+    "common_motifs": ["gardens", "childhood objects", "eyes opening", "first encounters", "scars"],
+    "detection_signals": ["character encounters harsh reality", "naivety punished or protected", "mentor teaches hard truth"],
+    "lto_path": "the human condition > personal > innocence"
+  },
+  "truth_deception": {
+    "name": "Truth and deception",
+    "definition": "Appearance vs. reality. Self-deception, lies, revelation, the cost of truth.",
+    "common_motifs": ["masks", "mirrors", "veils", "light/shadow", "eyes"],
+    "detection_signals": ["secret revealed", "character lies", "appearance contradicts reality"],
+    "lto_path": "the human condition > epistemological > truth"
+  },
+  "sacrifice": {
+    "name": "Sacrifice and duty",
+    "definition": "What we give up for others or for principle. The cost of doing right.",
+    "common_motifs": ["blood", "fire", "gift-giving", "wounds", "altars"],
+    "detection_signals": ["character gives up something valued", "duty vs. desire conflict", "selfless act"],
+    "lto_path": "the human condition > moral > sacrifice"
+  },
+  "isolation_belonging": {
+    "name": "Isolation and loneliness",
+    "definition": "The pain of separation and the search for connection.",
+    "common_motifs": ["islands", "empty rooms", "silence", "walls", "distance"],
+    "detection_signals": ["character alone", "communication failure", "exile or banishment"],
+    "lto_path": "the human condition > personal > isolation"
+  },
+  "fate_free_will": {
+    "name": "Fate and free will",
+    "definition": "Are we masters of our destiny or subject to forces beyond control?",
+    "common_motifs": ["prophecy", "stars", "crossroads", "chains", "dice/chance"],
+    "detection_signals": ["prophecy mentioned", "character defies expectations", "coincidence vs. agency debate"],
+    "lto_path": "the human condition > existential > fate"
+  },
+  "forgiveness_redemption": {
+    "name": "Forgiveness and redemption",
+    "definition": "Can people change? Is redemption possible? What does forgiveness cost?",
+    "common_motifs": ["water/cleansing", "dawn", "rebirth", "scars healing", "return home"],
+    "detection_signals": ["character seeks forgiveness", "past wrong confronted", "second chance offered"],
+    "lto_path": "the human condition > moral > redemption"
+  },
+  "loyalty_betrayal": {
+    "name": "Loyalty and betrayal",
+    "definition": "The bonds that hold people together and the acts that break them.",
+    "common_motifs": ["oaths", "blood", "rings", "broken objects", "doors closing"],
+    "detection_signals": ["promise made or broken", "alliance tested", "trust violated"],
+    "lto_path": "the human condition > social > loyalty"
+  },
+  "heroism": {
+    "name": "Heroism and courage",
+    "definition": "What makes someone a hero? Is courage the absence of fear or action despite it?",
+    "common_motifs": ["weapons", "shields", "standing ground", "rising", "scars"],
+    "detection_signals": ["character faces overwhelming odds", "fear overcome", "selfless action under threat"],
+    "lto_path": "the human condition > moral > courage"
+  },
+  "family_legacy": {
+    "name": "Family and legacy",
+    "definition": "The bonds of blood, the weight of inheritance, what we owe our ancestors and our children.",
+    "common_motifs": ["houses", "portraits", "heirlooms", "names", "blood"],
+    "detection_signals": ["family obligation", "generational conflict", "inheritance dispute", "parental relationship"],
+    "lto_path": "the human condition > social > family"
+  },
+  "nature_civilization": {
+    "name": "Nature and civilization",
+    "definition": "The tension between the natural world and human construction.",
+    "common_motifs": ["gardens", "wilderness", "machines", "storms", "seasons"],
+    "detection_signals": ["nature vs. technology scenes", "return to nature", "urban vs. rural contrast"],
+    "lto_path": "the human condition > existential > nature"
+  },
+  "knowledge_ignorance": {
+    "name": "Knowledge and ignorance",
+    "definition": "The power and danger of knowing. Forbidden knowledge, willful ignorance, the cost of truth.",
+    "common_motifs": ["books", "eyes", "fire/light", "forbidden doors", "apples"],
+    "detection_signals": ["character seeks forbidden knowledge", "revelation changes everything", "ignorance as protection"],
+    "lto_path": "knowledge and belief > epistemological"
+  },
+  "honor": {
+    "name": "Honor and integrity",
+    "definition": "Living by a code. What happens when honor conflicts with survival or love.",
+    "common_motifs": ["swords", "oaths", "names", "standing tall", "shields"],
+    "detection_signals": ["character chooses principle over advantage", "honor code tested", "reputation at stake"],
+    "lto_path": "the human condition > moral > honor"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "entities": [
+    {
+      "_content_uid": "ent_a1b2c3d4",
+      "type": "Location",
+      "extraction_text": "the great lens",
+      "char_interval": {"start": 250, "end": 264},
+      "source_id": "pd:fixturehash"
+    }
+  ]
+}

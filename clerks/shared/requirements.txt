@@ -1,0 +1,5 @@
+# clerks/shared dependencies (E / CV-5). Pinned to the validated install.
+pydantic==2.13.4
+# PD(4) grounding: default fuzzy-realignment backend (stdlib difflib is the
+# zero-dep fallback in grounding.py when this is absent).
+rapidfuzz==3.14.5

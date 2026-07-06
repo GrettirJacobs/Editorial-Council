@@ -1,0 +1,12 @@
+{
+  "findings": [
+    {
+      "category": "imagery",
+      "quoted_text": "the tide would carry every small boat back",
+      "char_start": 130,
+      "char_end": 172,
+      "source_id": "pd:fixturehash",
+      "comment": "Maritime imagery recurs as a structural motif."
+    }
+  ]
+}

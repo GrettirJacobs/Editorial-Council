@@ -1,0 +1,9 @@
+# Regenerable derived artifacts: SceneGraph project DBs (loader output),
+# rendered SVG schematics (render output), and the BookNLP coref-pilot output.
+# All rebuild at $0 from the locked gold banks / source.txt.
+projects/
+
+# The corpus-extraction venv (torch + transformers + spaCy, ~1-2 GB) — rebuild
+# via: python3 -m venv corpus_extract_venv && pip install booknlp && \
+#      python -m spacy download en_core_web_sm
+corpus_extract_venv/

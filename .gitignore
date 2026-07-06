@@ -1,0 +1,31 @@
+# Editorial Council — public .gitignore
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+# Virtual environments
+venv/
+.venv/
+env/
+# Environment / secrets (never commit real values)
+.env
+*.env
+!*.env.example
+!*.env.template
+# Local run output
+*.log
+logs/
+manuscripts/*/findings/
+manuscripts/*/worldbuilding/
+manuscripts/*/pacing/
+manuscripts/*/outline/
+manuscripts/*/editorial_brief.md
+# OS / editor
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

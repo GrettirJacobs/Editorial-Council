@@ -1,0 +1,58 @@
+{
+  "epic_fantasy": {
+    "value_at_stake": "Good vs. Evil",
+    "thematic_delivery_mode": "explicit",
+    "directness_norm": "high_tolerance",
+    "resolution_expectation": "thematic_clarity",
+    "expected_themes": ["good_vs_evil", "power_corruption", "heroism", "destiny", "sacrifice", "loyalty", "belonging"],
+    "obligatory_thematic_beats": ["mentor_wisdom", "hero_sacrifice", "moral_choice", "temptation_of_power"]
+  },
+  "literary_fiction": {
+    "value_at_stake": "Meaning vs. Meaninglessness",
+    "thematic_delivery_mode": "implicit",
+    "directness_norm": "low_tolerance",
+    "resolution_expectation": "ambiguity_expected",
+    "expected_themes": ["identity", "alienation", "moral_ambiguity", "human_condition", "truth_deception"],
+    "obligatory_thematic_beats": []
+  },
+  "mystery": {
+    "value_at_stake": "Justice vs. Injustice",
+    "thematic_delivery_mode": "revealed",
+    "directness_norm": "moderate_tolerance",
+    "resolution_expectation": "resolution_through_revelation",
+    "expected_themes": ["justice", "truth", "order_chaos", "appearance_reality", "guilt_innocence"],
+    "obligatory_thematic_beats": ["truth_revealed", "justice_served_or_denied"]
+  },
+  "romance": {
+    "value_at_stake": "Love vs. Isolation",
+    "thematic_delivery_mode": "progressive",
+    "directness_norm": "high_tolerance",
+    "resolution_expectation": "affirmative_resolution",
+    "expected_themes": ["love", "connection", "vulnerability", "trust", "identity_in_relationship"],
+    "obligatory_thematic_beats": ["proof_of_love", "vulnerability_moment", "reunion"]
+  },
+  "thriller": {
+    "value_at_stake": "Life vs. Death (societal)",
+    "thematic_delivery_mode": "escalating",
+    "directness_norm": "moderate_tolerance",
+    "resolution_expectation": "clarity_at_climax",
+    "expected_themes": ["paranoia", "trust", "survival", "moral_compromise", "systemic_corruption"],
+    "obligatory_thematic_beats": ["moral_line_crossed", "escalation_point"]
+  },
+  "horror": {
+    "value_at_stake": "Life vs. Fate Worse Than Death",
+    "thematic_delivery_mode": "atmospheric",
+    "directness_norm": "moderate_tolerance",
+    "resolution_expectation": "irresolution_is_feature",
+    "expected_themes": ["fear", "unknown", "transgression", "body_violation", "isolation"],
+    "obligatory_thematic_beats": ["confrontation_with_unknown"]
+  },
+  "science_fiction": {
+    "value_at_stake": "Technology vs. Humanity",
+    "thematic_delivery_mode": "extrapolative",
+    "directness_norm": "varies_by_subgenre",
+    "resolution_expectation": "varies_by_subgenre",
+    "expected_themes": ["technology_humanity", "consciousness", "social_systems", "what_if", "progress_cost"],
+    "obligatory_thematic_beats": ["consequence_of_premise"]
+  }
+}

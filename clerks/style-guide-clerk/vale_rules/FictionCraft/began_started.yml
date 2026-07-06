@@ -1,0 +1,14 @@
+# Browne & King: Ch. 1
+# "Began to" and "started to" almost always mean the character just
+# DID the thing. "She began to cry" = "She cried." The qualifier
+# weakens the action and adds unnecessary distance.
+extends: existence
+message: "'%s' — does the character begin the action or do it? Cut for directness (Browne & King Ch. 1)."
+level: suggestion
+scope: sentence
+tokens:
+  - began to
+  - started to
+  - proceeded to
+  - attempted to
+  - continued to

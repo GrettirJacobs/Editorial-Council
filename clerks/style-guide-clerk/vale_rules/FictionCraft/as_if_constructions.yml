@@ -1,0 +1,15 @@
+# Browne & King: "Self-Editing for Fiction Writers"
+# "As if" and "as though" constructions often signal a missed opportunity
+# to show the thing directly rather than comparing it to something else.
+# "He looked as if he were about to cry" → show the physical signs.
+extends: existence
+message: "'%s' construction — consider showing the thing directly rather than through comparison (Browne & King)."
+level: suggestion
+scope: sentence
+tokens:
+  - as if
+  - as though
+  - almost as if
+  - almost as though
+  - it was as if
+  - it was as though
