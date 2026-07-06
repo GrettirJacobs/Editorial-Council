@@ -1,0 +1,24 @@
+name: Export leak or provenance concern
+description: You found content in this repository that looks private, personal, or not public-domain
+labels: [provenance]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        **Please do NOT paste the content itself here.** Point to it by file
+        path and line number only. For sensitive cases, use the private
+        contact in SECURITY.md instead of a public issue.
+  - type: input
+    id: location
+    attributes:
+      label: File path (and line range) of the concerning content
+      placeholder: "path/to/file.py:120-140"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it looks like a leak or provenance problem
+      description: E.g., appears to be from a copyrighted work, contains personal data, or lacks a public-domain source.
+    validations:
+      required: true

@@ -1,0 +1,33 @@
+name: Bug report
+description: Something broke or produced a wrong result
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you run, what did you expect, what did you get?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: >-
+        Exact command(s). If a manuscript is involved, use one of the bundled
+        public-domain samples if possible — never paste copyrighted or
+        personal text into an issue.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "OS, Python version, local model (Ollama tag) or cloud backend"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output / logs
+      render: text

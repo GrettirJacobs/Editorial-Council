@@ -1,0 +1,23 @@
+name: Feature request
+description: Propose an improvement (please read CONTRIBUTING.md first — the project deliberately stays small)
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the editorial/workflow problem, not just the feature.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+      description: Optional — how you imagine it working.
+  - type: dropdown
+    id: willing
+    attributes:
+      label: Would you be willing to implement it?
+      options: ["Yes", "Maybe, with guidance", "No"]
+    validations:
+      required: true
